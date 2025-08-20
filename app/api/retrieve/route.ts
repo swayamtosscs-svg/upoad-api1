@@ -1,10 +1,9 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import cloudinary from '@/utils/cloudinary';
 
-export async function GET(req: Request) {
+export async function GET(req: NextRequest) {
   try {
-    const { searchParams } = new URL(req.url);
-    const publicId = searchParams.get('publicId');
+    const publicId = req.nextUrl.searchParams.get('publicId');
 
     if (!publicId) {
       return NextResponse.json(
